@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gig Economy Rider Dashboard — Karachi Survey Analysis</title>
+  <meta name="description" content="Interactive dashboard analyzing working conditions, income, health, and job satisfaction of 212 gig economy riders in Karachi, Pakistan.">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">&#x1F6F5;</div>
+      <div>
+        <h1>Gig Economy Rider Dashboard</h1>
+        <span>Karachi Survey Study &mdash; 2026</span>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span class="badge badge-blue">N = 212</span>
+      <span class="badge badge-green">6 Surveyors</span>
+      <span>Feb 2026</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" data-section="overview" id="nav-overview">Overview</button>
+    <button class="nav-btn" data-section="demographics" id="nav-demographics">Demographics</button>
+    <button class="nav-btn" data-section="working" id="nav-working">Working Conditions</button>
+    <button class="nav-btn" data-section="finance" id="nav-finance">Income &amp; Finance</button>
+    <button class="nav-btn" data-section="health" id="nav-health">Health &amp; Wellbeing</button>
+    <button class="nav-btn" data-section="perceptions" id="nav-perceptions">Job Perceptions</button>
+    <button class="nav-btn" data-section="models" id="nav-models">Predictive Models</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- ════ OVERVIEW ════ -->
+  <div class="section active" id="sec-overview">
+    <h2 class="section-title">Dashboard Overview</h2>
+    <div class="kpi-grid" id="kpi-grid"></div>
+    <div class="chart-grid grid-2">
+      <div class="chart-card">
+        <div class="chart-title">Employment Type</div>
+        <div class="chart-container"><canvas id="ch-emp-overview"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Job Satisfaction</div>
+        <div class="chart-container"><canvas id="ch-sat-overview"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-grid grid-2">
+      <div class="chart-card">
+        <div class="chart-title">Health Problem Prevalence (%)</div>
+        <div class="chart-container"><canvas id="ch-health-overview"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Income Sufficiency</div>
+        <div class="chart-container"><canvas id="ch-suf-overview"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ DEMOGRAPHICS ════ -->
+  <div class="section" id="sec-demographics">
+    <h2 class="section-title">Socio-Demographic Profile</h2>
+    <div class="chart-grid grid-2">
+      <div class="chart-card">
+        <div class="chart-title">Age Distribution</div>
+        <div class="chart-container"><canvas id="ch-age"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Education Level</div>
+        <div class="chart-container"><canvas id="ch-edu"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-grid grid-2">
+      <div class="chart-card">
+        <div class="chart-title">Marital Status</div>
+        <div class="chart-container"><canvas id="ch-marital"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Migration Status</div>
+        <div class="chart-container"><canvas id="ch-migration"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ WORKING CONDITIONS ════ -->
+  <div class="section" id="sec-working">
+    <h2 class="section-title">Working Conditions</h2>
+    <div class="chart-grid grid-2">
+      <div class="chart-card">
+        <div class="chart-title">Daily Working Hours</div>
+        <div class="chart-container"><canvas id="ch-hours"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Days Worked per Week</div>
+        <div class="chart-container"><canvas id="ch-days"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-grid grid-2">
+      <div class="chart-card">
+        <div class="chart-title">Schedule Autonomy</div>
+        <div class="chart-container"><canvas id="ch-autonomy"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Job Category (Full-time vs Part-time)</div>
+        <div class="chart-container"><canvas id="ch-jobtype"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ INCOME & FINANCE ════ -->
+  <div class="section" id="sec-finance">
+    <h2 class="section-title">Income &amp; Financial Security</h2>
+    <div class="chart-grid grid-2">
+      <div class="chart-card">
+        <div class="chart-title">Income Sufficiency</div>
+        <div class="chart-container"><canvas id="ch-sufficient"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Savings Frequency</div>
+        <div class="chart-container"><canvas id="ch-savings"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-grid grid-2">
+      <div class="chart-card">
+        <div class="chart-title">Income Variability</div>
+        <div class="chart-container"><canvas id="ch-variability"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Benefits by Employment Type (%)</div>
+        <div class="chart-container"><canvas id="ch-benefits"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-grid grid-1">
+      <div class="chart-card">
+        <div class="chart-title">Mann-Whitney U Tests &mdash; Platform Worker vs Formally Employed</div>
+        <table class="stat-table" id="tbl-mw"></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ HEALTH ════ -->
+  <div class="section" id="sec-health">
+    <h2 class="section-title">Health &amp; Psychosocial Well-being</h2>
+    <div class="chart-grid grid-2">
+      <div class="chart-card">
+        <div class="chart-title">Health Problem Prevalence (%)</div>
+        <div class="chart-container"><canvas id="ch-health-prev"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Wellbeing Stress Index by Employment Type</div>
+        <div class="chart-container"><canvas id="ch-wbi"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-grid grid-3">
+      <div class="chart-card">
+        <div class="chart-title">Physical Exhaustion</div>
+        <div class="chart-container"><canvas id="ch-exhaust"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Mental Stress</div>
+        <div class="chart-container"><canvas id="ch-stress"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Burnout</div>
+        <div class="chart-container"><canvas id="ch-burnout"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ PERCEPTIONS ════ -->
+  <div class="section" id="sec-perceptions">
+    <h2 class="section-title">Job Perceptions &amp; Preferences</h2>
+    <div class="chart-grid grid-2">
+      <div class="chart-card">
+        <div class="chart-title">Overall Job Satisfaction</div>
+        <div class="chart-container"><canvas id="ch-satisfaction"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Perceived Job Security</div>
+        <div class="chart-container"><canvas id="ch-security"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-grid grid-2">
+      <div class="chart-card">
+        <div class="chart-title">Tenure (Time as Rider)</div>
+        <div class="chart-container"><canvas id="ch-tenure"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Would Prefer a Fixed 9-5 Job?</div>
+        <div class="chart-container"><canvas id="ch-fixedjob"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-grid grid-1">
+      <div class="chart-card">
+        <div class="chart-title">Chi-Square Tests &mdash; Employment Type vs Perceptions</div>
+        <table class="stat-table" id="tbl-chi"></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ MODELS ════ -->
+  <div class="section" id="sec-models">
+    <h2 class="section-title">Predictive Modeling Results</h2>
+    <div class="chart-grid grid-1">
+      <div class="chart-card">
+        <div class="chart-title">Model Performance (5-Fold CV AUC)</div>
+        <div class="chart-container"><canvas id="ch-model-auc"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-grid grid-2">
+      <div class="chart-card">
+        <div class="chart-title">Top Feature Importances &mdash; Job Satisfaction</div>
+        <div class="chart-container"><canvas id="ch-fi-sat"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Top Feature Importances &mdash; Physical Exhaustion</div>
+        <div class="chart-container"><canvas id="ch-fi-exh"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-grid grid-1">
+      <div class="chart-card">
+        <div class="chart-title">Model Hyperparameters &amp; Configuration</div>
+        <table class="stat-table">
+          <thead><tr><th>Model</th><th>Hyperparameters</th><th>Preprocessing</th></tr></thead>
+          <tbody>
+            <tr><td>Logistic Regression</td><td>C=0.5, max_iter=1000, solver=lbfgs</td><td>Median Imputer + Standard Scaler</td></tr>
+            <tr><td>Random Forest</td><td>n_estimators=300, max_depth=6, min_samples_leaf=5</td><td>Median Imputer</td></tr>
+            <tr><td>Gradient Boosting</td><td>n_estimators=200, max_depth=4, lr=0.05</td><td>Median Imputer + Standard Scaler</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
